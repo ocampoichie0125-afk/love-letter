@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Favorite Person 💜</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: #fff;
+  background: linear-gradient(135deg,
+    #1d1237, #49316d, #8664a9, #33204e);
+  background-size: 300% 300%;
+  animation: dreamy 12s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 16px;
+  overflow-x: hidden;
+}
+
+@keyframes dreamy {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.card {
+  width: 100%;
+  max-width: 560px;
+  padding: 35px 25px;
+  text-align: center;
+  border: 1px solid #ffffff45;
+  border-radius: 25px;
+  background: #ffffff18;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 15px 60px #120b2a80;
+  animation: appear 1.5s ease;
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.moon { font-size: 45px; }
+h1 { font-size: 30px; color: #f1d8ff; }
+.subtitle { color: #e5c9fa; font-style: italic; }
+
+.letter {
+  line-height: 1.9;
+  font-size: 16px;
+  color: #fff4ff;
+  text-align: left;
+  margin: 25px 0;
+}
+
+button {
+  border: 0;
+  border-radius: 30px;
+  padding: 14px 25px;
+  background: #e5c4ff;
+  color: #38204e;
+  font-size: 15px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.07);
+  background: #fff;
+}
+
+#secret {
+  display: none;
+  margin-top: 25px;
+  color: #ffe4ff;
+  line-height: 1.8;
+  animation: appear 1s ease;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: float 9s linear infinite;
+  opacity: .7;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes float {
+  to { transform: translateY(-110vh) rotate(360deg); }
+}
+
+.footer {
+  margin-top: 30px;
+  font-size: 12px;
+  color: #e9d3fa;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="moon">🌙</div>
+
+  <h1>To My Favorite Person 💜</h1>
+  <p class="subtitle">a little letter written just for you ♡</p>
+
+  <div class="letter">
+    <p>My love,</p>
+
+    <p>
+      I don't really know where to begin, because there
+      are so many things I want to tell you. But first,
+      I want you to know how thankful I am to have you
+      in my life. You are someone who makes my days
+      brighter, my smiles bigger, and my heart happier
+      in ways I cannot fully explain.
+    </p>
+
+    <p>
+      Even on ordinary days, just knowing that you are
+      there makes everything feel a little more special.
+      I love the little things about you, the way you
+      make me smile, the conversations we share, and
+      all those moments that might seem simple but
+      mean so much to me.
+    </p>
+
+    <p>
+      I know that we're not perfect, and there may be
+      days when things aren't easy. But I want you to
+      know that I am willing to understand you, listen
+      to you, and grow with you. I don't need every
+      moment to be perfect. I just want the chance to
+      keep making beautiful memories with you.
+    </p>
+
+    <p>
+      Thank you for being yourself. Thank you for
+      existing and for being a part of my story.
+      If there's one thing I hope you never forget,
+      it's that you are loved, appreciated, and
+      someone truly special to me.
+    </p>
+
+    <p>
+      No matter how many stars shine in the sky,
+      you will always be my favorite little universe.
+      I love you, always. 💜
+    </p>
+
+    <p>With all my love,<br> Your favorite person ♡</p>
+  </div>
+
+  <button onclick="showSecret()">
+    Open a little surprise 🎁
+  </button>
+
+  <div id="secret">
+    <h2>One more thing... 💗</h2>
+    <p>
+      If I could choose someone all over again,
+      I would still choose you. In every lifetime,
+      in every universe, it's you. Always you. 🌷
+    </p>
+    <div style="font-size:35px">💜✨🧸</div>
+  </div>
+
+  <div class="footer">
+    made with love, just for you ♡
+  </div>
+</div>
+
+<script>
+function showSecret() {
+  const secret = document.getElementById("secret");
+  secret.style.display = "block";
+}
+
+const hearts = ["💜", "♡", "✨", "🌷", "💗"];
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = hearts[
+    Math.floor(Math.random() * hearts.length)
+  ];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 18) + "px";
+  heart.style.animationDuration = (6 + Math.random() * 6) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 12000);
+}
+
+setInterval(createHeart, 650);
+</script>
+
+</body>
+</html>
